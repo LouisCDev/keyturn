@@ -2,12 +2,7 @@
 
 Rotates an API key on a schedule without downtime. A new key is staged, proven to work against the service, then promoted. The previous key keeps working until the next rotation, so clients have time to switch.
 
-```mermaid
-flowchart LR
-  S[Monthly schedule] --> St[Stage] --> V{Verify against service}
-  V -- accepted --> P[Promote]
-  V -- rejected --> A[Abandon, keep old key]
-```
+![keyturn architecture on AWS](docs/architecture.png)
 
 - The key lives in one SSM Parameter Store `SecureString`. Terraform does not manage it, so it is not in the state file.
 - Step outputs never include the key, so it is not in the execution history.
